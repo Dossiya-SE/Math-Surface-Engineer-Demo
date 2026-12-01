@@ -1,5 +1,11 @@
 # Coupled infrastructure resilience model
 
+## Scientific abstract
+
+**Scope and maturity:** Mathematical documentation engineering · technical demonstrator.
+
+Demonstrates reproducible mathematical rendering audits, repairs, semantic checks, and regression governance across Markdown, MDX, Quarto, LaTeX, Jupyter, and generated HTML. Controlled formula fixtures test documentation integrity, not the physical calibration or validity of an infrastructure model.
+
 [![Mathematics surface audit](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/actions/workflows/math-surface-audit.yml/badge.svg?branch=main)](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/actions/workflows/math-surface-audit.yml)
 [![Latest release](https://img.shields.io/github/v/release/Dossiya-SE/Math-Surface-Engineer-Demo?display_name=tag&sort=semver)](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/releases/latest)
 [![MathJax 4.1.3](https://img.shields.io/badge/MathJax-4.1.3-0b7285)](.github/math-surface/package.json)
