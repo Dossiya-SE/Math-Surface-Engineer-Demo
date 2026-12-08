@@ -1,18 +1,12 @@
 # Mathematical Surface Engineering Demonstrator
 
-## Scientific abstract
-
-**Scope and maturity:** Mathematical documentation engineering · technical demonstrator.
-
-Demonstrates reproducible mathematical rendering audits, repairs, semantic checks, and regression governance across Markdown, MDX, Quarto, LaTeX, Jupyter, and generated HTML. Controlled formula fixtures test documentation integrity, not the physical calibration or validity of an infrastructure model.
-
 [![Mathematics surface audit](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/actions/workflows/math-surface-audit.yml/badge.svg?branch=main)](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/actions/workflows/math-surface-audit.yml)
 [![Latest release](https://img.shields.io/github/v/release/Dossiya-SE/Math-Surface-Engineer-Demo?display_name=tag&sort=semver)](https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo/releases/latest)
 [![MathJax 4.1.3](https://img.shields.io/badge/MathJax-4.1.3-0b7285)](.github/math-surface/package.json)
 [![KaTeX 0.18.4](https://img.shields.io/badge/KaTeX-0.18.4-7950f2)](.github/math-surface/package.json)
 [![cmark-gfm pinned](https://img.shields.io/badge/cmark--gfm-0.29.0.gfm.13-0969da)](.github/workflows/math-surface-audit.yml)
 
-This repository demonstrates a reproducible audit, repair, verification, and regression-governance workflow for mathematical documentation across multiple rendering surfaces; the coupled-infrastructure equations below are a controlled mathematical fixture, not a claim of a calibrated infrastructure model.
+This technical demonstrator verifies mathematical documentation across rendering surfaces. Its controlled equations test rendering and regression integrity, not physical model validity.
 
 ## Project navigation
 
