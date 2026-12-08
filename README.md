@@ -12,8 +12,6 @@ Demonstrates reproducible mathematical rendering audits, repairs, semantic check
 [![KaTeX 0.18.4](https://img.shields.io/badge/KaTeX-0.18.4-7950f2)](.github/math-surface/package.json)
 [![cmark-gfm pinned](https://img.shields.io/badge/cmark--gfm-0.29.0.gfm.13-0969da)](.github/workflows/math-surface-audit.yml)
 
-This repository demonstrates a reproducible audit, repair, verification, and regression-governance workflow for mathematical documentation across multiple rendering surfaces; the coupled-infrastructure equations below are a controlled mathematical fixture, not a claim of a calibrated infrastructure model.
-
 ## Project navigation
 
 | Destination | Purpose |
