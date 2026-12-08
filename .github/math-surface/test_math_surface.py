@@ -33,6 +33,21 @@ class ScanTests(unittest.TestCase):
             subject.scan_text(text, "README.md", "github-markdown", False), []
         )
 
+    def test_fence_with_trailing_text_is_not_a_closing_fence(self):
+        text = "~~~text\n~~~not-a-close\n\\(literal\\)\n~~~\n"
+        self.assertEqual(subject.scan_text(text, "README.md", "github-markdown", False), [])
+        self.assertEqual(subject.rewrite(text), (text, []))
+        self.assertEqual(subject.legacy_semantic_hashes(text), [])
+        self.assertEqual(structure.normalize_math_blocks(text), text)
+
+    def test_math_fence_extraction_ignores_nested_literal_fences(self):
+        text = "~~~~text\n~~~math\nx\n~~~\n~~~~\n~~~math\ny\n~~~\n"
+        self.assertEqual(subject.math_fence_bodies(text), ["y\n"])
+
+    def test_math_fence_body_preserves_invalid_closing_marker(self):
+        text = "~~~math\nx\n~~~not-a-close\ny\n~~~\n"
+        self.assertEqual(subject.math_fence_bodies(text), ["x\n~~~not-a-close\ny\n"])
+
     def test_native_surfaces_are_not_github_defects(self):
         text = "\\(x\\)\n\\[\ny\n\\]\n"
         self.assertEqual(subject.scan_text(text, "paper.qmd", "quarto", False), [])

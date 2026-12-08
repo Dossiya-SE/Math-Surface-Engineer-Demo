@@ -204,7 +204,7 @@ def scan_text(text: str, path: str, surface: str, archival: bool) -> list[Findin
             marker = fence.group(1)
             if not in_fence:
                 in_fence, fence_char, fence_len = True, marker[0], len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
+            elif marker[0] == fence_char and len(marker) >= fence_len and not fence.group(2).strip():
                 in_fence, fence_char, fence_len = False, "", 0
             continue
         if in_fence:
@@ -396,7 +396,7 @@ def legacy_semantic_hashes(text: str) -> list[dict[str, Any]]:
             marker = fence.group(1)
             if not in_fence:
                 in_fence, fence_char, fence_len = True, marker[0], len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
+            elif marker[0] == fence_char and len(marker) >= fence_len and not fence.group(2).strip():
                 in_fence, fence_char, fence_len = False, "", 0
             offset += len(line)
             continue
@@ -441,7 +441,7 @@ def rewrite_dollar_collisions(text: str) -> tuple[str, list[str]]:
             marker = fence.group(1)
             if not in_fence:
                 in_fence, fence_char, fence_len = True, marker[0], len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
+            elif marker[0] == fence_char and len(marker) >= fence_len and not fence.group(2).strip():
                 in_fence, fence_char, fence_len = False, "", 0
             continue
         if in_fence or plain.strip() != "$$":
@@ -477,7 +477,7 @@ def dollar_collision_bodies(text: str) -> list[dict[str, Any]]:
             marker = fence.group(1)
             if not in_fence:
                 in_fence, fence_char, fence_len = True, marker[0], len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
+            elif marker[0] == fence_char and len(marker) >= fence_len and not fence.group(2).strip():
                 in_fence, fence_char, fence_len = False, "", 0
             continue
         if in_fence or plain.strip() != "$$":
@@ -506,7 +506,7 @@ def math_fence_bodies(text: str) -> list[str]:
         plain = lines[index].rstrip("\r\n")
         fence = FENCE.match(plain)
         language = fence.group(2).strip().split(maxsplit=1)[0:1] if fence else []
-        if not fence or [item.lower() for item in language] != ["math"]:
+        if not fence:
             index += 1
             continue
         marker = fence.group(1)
@@ -514,13 +514,15 @@ def math_fence_bodies(text: str) -> list[str]:
         while close < len(lines):
             candidate = FENCE.match(lines[close].rstrip("\r\n"))
             if (candidate and candidate.group(1)[0] == marker[0]
-                    and len(candidate.group(1)) >= len(marker)):
-                bodies.append("".join(lines[index + 1:close]))
+                    and len(candidate.group(1)) >= len(marker)
+                    and not candidate.group(2).strip()):
+                if [item.lower() for item in language] == ["math"]:
+                    bodies.append("".join(lines[index + 1:close]))
                 index = close + 1
                 break
             close += 1
         else:
-            index += 1
+            break
     return bodies
 
 
@@ -558,7 +560,7 @@ def rewrite(text: str) -> tuple[str, list[str]]:
             marker = fence.group(1)
             if not in_fence:
                 in_fence, fence_char, fence_len = True, marker[0], len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
+            elif marker[0] == fence_char and len(marker) >= fence_len and not fence.group(2).strip():
                 in_fence, fence_char, fence_len = False, "", 0
             offset += len(line)
             continue
@@ -654,11 +656,13 @@ def extract(root: Path, policy: Policy) -> list[dict[str, Any]]:
                 if not in_fence:
                     in_fence, math_fence = True, language == "math"
                     marker_char, marker_len, math_lines, math_start = marker[0], len(marker), [], number + 1
-                elif marker[0] == marker_char and len(marker) >= marker_len:
+                elif marker[0] == marker_char and len(marker) >= marker_len and not language:
                     if math_fence:
                         records.append({"path": relative, "line": math_start, "display": True,
                                         "syntax": "math-fence", "tex": "\n".join(math_lines)})
                     in_fence, math_fence = False, False
+                elif math_fence:
+                    math_lines.append(line)
                 continue
             if in_fence:
                 if math_fence:
