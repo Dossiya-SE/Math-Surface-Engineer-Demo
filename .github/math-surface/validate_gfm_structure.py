@@ -29,7 +29,8 @@ def normalize_math_blocks(text: str) -> str:
             while close < len(lines):
                 candidate = FENCE.match(lines[close].rstrip("\r\n"))
                 if (candidate and candidate.group(2)[0] == marker[0]
-                        and len(candidate.group(2)) >= len(marker)):
+                        and len(candidate.group(2)) >= len(marker)
+                        and not candidate.group(3).strip()):
                     break
                 close += 1
             if close >= len(lines):
